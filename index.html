@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4b41a">
+  <title>Ruta 1071 — Simulador de competencia profesional</title>
+  <meta name="description" content="Practica el examen de competencia profesional para el transporte de mercancías por carretera con test y casos prácticos.">
+  <meta property="og:title" content="Ruta 1071 — Entrena para el examen de transporte">
+  <meta property="og:description" content="Test, casos prácticos, corrección oficial y progreso local.">
+  <meta property="og:image" content="https://joseangellopezdiaz.github.io/Estudio-competencia-profesional-transporte/og.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ruta 1071, inicio"><span class="brand-mark">R</span><span>RUTA <b>1071</b></span></a>
+    <div class="source-pill"><span></span> Fuente pública verificada</div>
+    <button class="ghost" id="reset-progress">Borrar progreso</button>
+  </header>
+
+  <main>
+    <section class="dashboard" id="home-view">
+      <div class="hero-copy">
+        <p class="kicker">Competencia profesional · Mercancías</p>
+        <h1>Tu examen.<br><em>Sin rodeos.</em></h1>
+        <p class="lede">Entrena con preguntas publicadas por una administración pública, practica supuestos y aprende de cada fallo.</p>
+        <div class="hero-actions"><button class="primary" data-start="test">Empezar test <span>→</span></button><button class="secondary" data-start="cases">Resolver casos</button></div>
+      </div>
+      <div class="score-card">
+        <div class="route-line"><span class="truck">▰</span><span class="road"></span><span class="flag">⚑</span></div>
+        <p>Tu preparación</p><strong id="mastery">0%</strong>
+        <div class="meter"><i id="mastery-bar"></i></div>
+        <div class="score-grid"><div><b id="answered-stat">0</b><span>Respondidas</span></div><div><b id="accuracy-stat">—</b><span>Acierto</span></div><div><b id="streak-stat">0</b><span>Mejor racha</span></div></div>
+      </div>
+    </section>
+
+    <section class="mode-grid" aria-label="Modos de práctica">
+      <article class="mode-card test-card"><span class="mode-number">01</span><div><p>Banco teórico</p><h2>Test rápido</h2><p>20 preguntas aleatorias, cuatro opciones y penalización de un tercio por error.</p></div><button data-start="test" aria-label="Comenzar test rápido">↗</button></article>
+      <article class="mode-card case-card"><span class="mode-number">02</span><div><p>Aplicación práctica</p><h2>Casos prácticos</h2><p>Cuatro escenarios con cálculos y ocho respuestas, siguiendo el formato oficial.</p></div><button data-start="cases" aria-label="Comenzar casos prácticos">↗</button></article>
+      <article class="mode-card review-card"><span class="mode-number">03</span><div><p>Refuerzo</p><h2>Repasar fallos</h2><p>Vuelve sobre las preguntas que has fallado en sesiones anteriores.</p></div><button data-start="mistakes" aria-label="Repasar preguntas falladas">↗</button></article>
+    </section>
+
+    <section class="topics"><div><p class="kicker">Cobertura inicial</p><h2>Ocho áreas.<br>Una sola ruta.</h2></div><div class="topic-list" id="topic-list"></div></section>
+
+    <section class="official-note">
+      <div class="note-mark">i</div><div><h2>Contenido público, uso educativo</h2><p>Las preguntas teóricas proceden del Modelo B publicado por la Generalitat de Catalunya. La estructura y corrección reproducen el Anexo II del ROTT. Los casos de entrenamiento son recreaciones didácticas sobre las materias oficiales.</p></div>
+      <a href="https://www.gobiernodecanarias.org/transportes/terrestre/titulos-competencia-profesional/por-examen/contenido-y-desarrollo/" target="_blank" rel="noreferrer">Consultar formato oficial ↗</a>
+    </section>
+
+    <section class="exam hidden" id="exam-view" aria-live="polite">
+      <header class="exam-head"><div><p class="kicker" id="exam-mode">Simulacro teórico</p><h2 id="exam-title">Pregunta 1 de 20</h2></div><div class="timer" aria-label="Tiempo transcurrido"><span>Tiempo</span><b id="timer">00:00</b></div><button class="close-exam" id="close-exam" aria-label="Salir del examen">×</button></header>
+      <div class="progress"><i id="exam-progress"></i></div>
+      <div class="exam-layout"><aside id="question-nav" aria-label="Navegación de preguntas"></aside><article class="question-panel"><div class="question-meta"><span id="question-topic"></span><button id="bookmark" aria-label="Marcar pregunta">☆ Marcar</button></div><p class="case-context hidden" id="case-context"></p><h3 id="question-text"></h3><div class="answers" id="answers"></div><div class="exam-controls"><button class="secondary" id="prev-question">← Anterior</button><button class="primary" id="next-question">Siguiente →</button><button class="finish hidden" id="finish-exam">Finalizar y corregir</button></div></article></div>
+    </section>
+
+    <section class="results hidden" id="results-view">
+      <p class="kicker">Resultado de la sesión</p><div class="result-hero"><div><h2 id="result-label">Buen trabajo</h2><p id="result-copy"></p></div><strong id="result-score">0</strong></div>
+      <div class="result-stats"><div><b id="correct-count">0</b><span>Correctas</span></div><div><b id="wrong-count">0</b><span>Incorrectas</span></div><div><b id="blank-count">0</b><span>En blanco</span></div><div><b id="net-score">0</b><span>Puntuación neta</span></div></div>
+      <div id="review-list" class="review-list"></div><div class="result-actions"><button class="primary" data-start="test">Nuevo test</button><button class="secondary" id="back-home">Volver al inicio</button></div>
+    </section>
+  </main>
+  <footer><div class="brand"><span class="brand-mark">R</span><span>RUTA <b>1071</b></span></div><p>Herramienta independiente de estudio. Verifica siempre la normativa y la convocatoria vigentes.</p><span>2026 · Código abierto</span></footer>
+</body>
+</html>
